@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Schedule | 360 Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; color: #fff; font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+    body::after { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity:0.04; pointer-events:none; z-index:9999; }
+
+    .nav { position:fixed; top:0; left:0; right:0; z-index:200; background:rgba(0,0,0,0.9); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.06); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:68px; }
+    .nav-brand { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+    .nav-brand img { height:40px; width:40px; mix-blend-mode: screen; }
+    .nav-brand span { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase; color:#fff; }
+    .nav-links { display:flex; align-items:center; gap:2.25rem; }
+    .nav-link { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.8rem; letter-spacing:0.13em; text-transform:uppercase; color:#888; text-decoration:none; transition:color 0.2s ease; }
+    .nav-link:hover { color:#fff; }
+    .nav-link.active { color:#00E5CC; }
+    .nav-cta { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.8rem; letter-spacing:0.13em; text-transform:uppercase; color:#000; background:#00E5CC; padding:0.575rem 1.5rem; text-decoration:none; clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); transition:background 0.2s ease, transform 0.15s ease; display:inline-block; }
+    .nav-cta:hover { background:#00FFE0; transform:translateY(-1px); }
+    .hamburger { display:none; background:none; border:none; color:#fff; cursor:pointer; }
+    .mobile-menu { display:none; background:#000; border-top:1px solid rgba(255,255,255,0.08); padding:1.5rem 2rem 2rem; flex-direction:column; gap:1.25rem; }
+    .mobile-menu.open { display:flex; }
+    @media (max-width:820px) { .nav-links { display:none; } .hamburger { display:block; } }
+
+    .btn-p { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.9rem; letter-spacing:0.11em; text-transform:uppercase; color:#000; background:#00E5CC; padding:0.9rem 2.75rem; text-decoration:none; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); transition:background 0.2s ease, transform 0.18s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-p:hover { background:#00FFE0; transform:translateY(-3px); }
+    .ey { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:#00E5CC; }
+    .fl { font-family:'Barlow Condensed',sans-serif; font-weight:500; font-size:0.875rem; letter-spacing:0.09em; text-transform:uppercase; color:#505050; text-decoration:none; transition:color 0.2s ease; }
+    .fl:hover { color:#00E5CC; }
+
+    /* LEGEND */
+    .legend-dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0; }
+
+    /* CLASS BLOCK */
+    .class-block { border-radius:2px; padding:0.875rem 1rem; transition:transform 0.2s ease, box-shadow 0.2s ease; cursor:default; }
+    .class-block:hover { transform:translateY(-2px); }
+    .class-block.lm { background:rgba(0,229,204,0.08); border:1px solid rgba(0,229,204,0.25); }
+    .class-block.lm:hover { box-shadow:0 8px 24px rgba(0,229,204,0.12); }
+    .class-block.gt { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); }
+    .class-block.gt:hover { box-shadow:0 8px 24px rgba(255,255,255,0.05); }
+    .class-block.pt { background:rgba(200,200,200,0.04); border:1px solid rgba(255,255,255,0.07); border-style:dashed; }
+    .cb-time { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; }
+    .cb-name { font-family:'Bebas Neue',cursive; font-size:1.0625rem; letter-spacing:0.04em; line-height:1.1; margin:0.2rem 0 0.15rem; }
+    .cb-trainer { font-family:'Barlow Condensed',sans-serif; font-size:0.72rem; letter-spacing:0.08em; }
+    .day-col { min-width:0; }
+    .day-header { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:#888; padding-bottom:0.75rem; border-bottom:1px solid #222; margin-bottom:1rem; }
+    .day-header span { font-family:'Bebas Neue',cursive; font-size:1.125rem; color:#fff; display:block; letter-spacing:0.05em; margin-top:0.1rem; }
+
+    /* FILTER TABS */
+    .tab { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; padding:0.55rem 1.25rem; border:1px solid #333; color:#888; cursor:pointer; background:none; transition:all 0.2s ease; clip-path:polygon(5px 0%,100% 0%,calc(100% - 5px) 100%,0% 100%); }
+    .tab:hover { border-color:#666; color:#fff; }
+    .tab.active { background:#00E5CC; border-color:#00E5CC; color:#000; }
+
+    @media (max-width: 820px) {
+      /* Swipeable schedule */
+      #scheduleSection { overflow-x: scroll; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 2rem 0 3rem; }
+      .schedule-wrap { max-width: none !important; padding: 0 1.5rem; }
+      #scheduleGrid { grid-template-columns: repeat(7, 82vw) !important; min-width: unset !important; gap: 1rem !important; }
+      .day-col { scroll-snap-align: start; }
+
+      /* Les Mills section */
+      .lm-grid { grid-template-columns: 1fr !important; gap: 2.5rem !important; }
+
+      /* Footer */
+      .footer-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+
+      /* Hero legend stacked */
+      .schedule-hero-inner { flex-direction: column !important; align-items: flex-start !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><img src="brand_assets/360logo_transparent.png" alt="360 Fitness"><span>360 Fitness</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="team.html" class="nav-link">Meet the Team</a>
+      <a href="schedule.html" class="nav-link active">Schedule</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="team.html" class="nav-link">Meet the Team</a>
+    <a href="schedule.html" class="nav-link active">Schedule</a>
+    <a href="contact.html" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section style="padding:10rem 2rem 5rem;background:radial-gradient(ellipse 80% 40% at 50% 100%, rgba(0,229,204,0.1) 0%, transparent 65%), #000;position:relative;">
+  <div style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;">
+    <div>
+      <span class="ey">Weekly Classes</span>
+      <h1 style="font-family:'Bebas Neue',cursive;font-size:clamp(4rem,11vw,9rem);color:#fff;line-height:0.88;letter-spacing:-0.01em;margin-top:0.5rem;">CLASS<br><span style="color:#00E5CC;">SCHEDULE</span></h1>
+      <p style="font-family:'Barlow',sans-serif;color:#777;font-size:1rem;line-height:1.8;max-width:480px;margin-top:1.25rem;">Our weekly class schedule updates regularly. Check back often or contact us for the latest. Personal training is always available by appointment.</p>
+    </div>
+    <!-- Legend -->
+    <div style="display:flex;flex-direction:column;gap:0.75rem;padding-bottom:0.5rem;">
+      <div style="display:flex;align-items:center;gap:0.625rem;">
+        <div class="legend-dot" style="background:#00E5CC;box-shadow:0 0 8px rgba(0,229,204,0.5);"></div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;">Les Mills</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.625rem;">
+        <div class="legend-dot" style="background:#fff;opacity:0.5;"></div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;">Group Training</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.625rem;">
+        <div class="legend-dot" style="background:#555;border:1px dashed #888;border-radius:0;width:10px;height:10px;"></div>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;">Personal Training (Appt)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER -->
+<section style="background:#0D0D0D;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;padding:1.25rem 2rem;">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+    <span style="font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:#555;margin-right:0.5rem;">Filter:</span>
+    <button class="tab active" onclick="filterClasses('all',this)">All Classes</button>
+    <button class="tab" onclick="filterClasses('lm',this)">Les Mills</button>
+    <button class="tab" onclick="filterClasses('gt',this)">Group Training</button>
+    <button class="tab" onclick="filterClasses('pt',this)">Personal Training</button>
+  </div>
+</section>
+
+<!-- SCHEDULE GRID -->
+<section id="scheduleSection" style="background:#000;padding:4rem 2rem 6rem;overflow-x:auto;">
+  <div class="schedule-wrap" style="max-width:1280px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:1.25rem;min-width:900px;" id="scheduleGrid">
+
+      <!-- MONDAY -->
+      <div class="day-col">
+        <div class="day-header">Mon <span>Monday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">5:30 AM</div>
+            <div class="cb-name" style="color:#fff;">RPM</div>
+            <div class="cb-trainer" style="color:#888;">Reyna C.</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">6:00 AM</div>
+            <div class="cb-name" style="color:#fff;">BODYPUMP</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">9:00 AM</div>
+            <div class="cb-name" style="color:#fff;">Group HIIT</div>
+            <div class="cb-trainer" style="color:#888;">Samantha P.</div>
+          </div>
+          <div class="class-block pt" data-type="pt">
+            <div class="cb-time" style="color:#666;">All Day</div>
+            <div class="cb-name" style="color:#aaa;">Personal Training</div>
+            <div class="cb-trainer" style="color:#555;">By Appointment</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">6:00 PM</div>
+            <div class="cb-name" style="color:#fff;">BODYCOMBAT</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TUESDAY -->
+      <div class="day-col">
+        <div class="day-header">Tue <span>Tuesday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">5:30 AM</div>
+            <div class="cb-name" style="color:#fff;">RPM</div>
+            <div class="cb-trainer" style="color:#888;">Reyna C.</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">9:30 AM</div>
+            <div class="cb-name" style="color:#fff;">Strength Circuit</div>
+            <div class="cb-trainer" style="color:#888;">Jake H.</div>
+          </div>
+          <div class="class-block pt" data-type="pt">
+            <div class="cb-time" style="color:#666;">All Day</div>
+            <div class="cb-name" style="color:#aaa;">Personal Training</div>
+            <div class="cb-trainer" style="color:#555;">By Appointment</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">7:00 PM</div>
+            <div class="cb-name" style="color:#fff;">BODYBALANCE</div>
+            <div class="cb-trainer" style="color:#888;">Samantha P.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEDNESDAY -->
+      <div class="day-col">
+        <div class="day-header">Wed <span>Wednesday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">6:00 AM</div>
+            <div class="cb-name" style="color:#fff;">BODYPUMP</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">9:00 AM</div>
+            <div class="cb-name" style="color:#fff;">Group HIIT</div>
+            <div class="cb-trainer" style="color:#888;">Samantha P.</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">12:00 PM</div>
+            <div class="cb-name" style="color:#fff;">CORE</div>
+            <div class="cb-trainer" style="color:#888;">Reyna C.</div>
+          </div>
+          <div class="class-block pt" data-type="pt">
+            <div class="cb-time" style="color:#666;">All Day</div>
+            <div class="cb-name" style="color:#aaa;">Personal Training</div>
+            <div class="cb-trainer" style="color:#555;">By Appointment</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">6:00 PM</div>
+            <div class="cb-name" style="color:#fff;">Strength Circuit</div>
+            <div class="cb-trainer" style="color:#888;">Jake H.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THURSDAY -->
+      <div class="day-col">
+        <div class="day-header">Thu <span>Thursday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">5:30 AM</div>
+            <div class="cb-name" style="color:#fff;">RPM</div>
+            <div class="cb-trainer" style="color:#888;">Reyna C.</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">9:00 AM</div>
+            <div class="cb-name" style="color:#fff;">BODYCOMBAT</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+          <div class="class-block pt" data-type="pt">
+            <div class="cb-time" style="color:#666;">All Day</div>
+            <div class="cb-name" style="color:#aaa;">Personal Training</div>
+            <div class="cb-trainer" style="color:#555;">By Appointment</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">7:00 PM</div>
+            <div class="cb-name" style="color:#fff;">SH'BAM</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRIDAY -->
+      <div class="day-col">
+        <div class="day-header">Fri <span>Friday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">6:00 AM</div>
+            <div class="cb-name" style="color:#fff;">BODYPUMP</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">9:00 AM</div>
+            <div class="cb-name" style="color:#fff;">Group HIIT</div>
+            <div class="cb-trainer" style="color:#888;">Samantha P.</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">12:00 PM</div>
+            <div class="cb-name" style="color:#fff;">CORE</div>
+            <div class="cb-trainer" style="color:#888;">Reyna C.</div>
+          </div>
+          <div class="class-block pt" data-type="pt">
+            <div class="cb-time" style="color:#666;">All Day</div>
+            <div class="cb-name" style="color:#aaa;">Personal Training</div>
+            <div class="cb-trainer" style="color:#555;">By Appointment</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SATURDAY -->
+      <div class="day-col">
+        <div class="day-header">Sat <span>Saturday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">9:00 AM</div>
+            <div class="cb-name" style="color:#fff;">BODYPUMP</div>
+            <div class="cb-trainer" style="color:#888;">Alicia T.</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">10:30 AM</div>
+            <div class="cb-name" style="color:#fff;">Functional Fitness</div>
+            <div class="cb-trainer" style="color:#888;">Devon M.</div>
+          </div>
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">12:00 PM</div>
+            <div class="cb-name" style="color:#fff;">RPM</div>
+            <div class="cb-trainer" style="color:#888;">Reyna C.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUNDAY -->
+      <div class="day-col">
+        <div class="day-header">Sun <span>Sunday</span></div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="class-block lm" data-type="lm">
+            <div class="cb-time" style="color:#00E5CC;">10:00 AM</div>
+            <div class="cb-name" style="color:#fff;">BODYBALANCE</div>
+            <div class="cb-trainer" style="color:#888;">Samantha P.</div>
+          </div>
+          <div class="class-block gt" data-type="gt">
+            <div class="cb-time" style="color:#aaa;">11:30 AM</div>
+            <div class="cb-name" style="color:#fff;">Open Group Session</div>
+            <div class="cb-trainer" style="color:#888;">Marcus W.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Note -->
+    <p style="font-family:'Barlow',sans-serif;color:#555;font-size:0.85rem;line-height:1.7;margin-top:2.5rem;">* Schedule is subject to change. Follow us on social media or <a href="contact.html" style="color:#00E5CC;text-decoration:none;">contact us</a> for the most up-to-date information. Personal training sessions available 7 days a week by appointment.</p>
+  </div>
+</section>
+
+<!-- LES MILLS SPOTLIGHT -->
+<section style="background:#0D0D0D;border-top:1px solid #1a1a1a;padding:5rem 2rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="lm-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+      <div>
+        <span class="ey">Official Les Mills Affiliate</span>
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:clamp(2.5rem,5vw,4rem);color:#fff;line-height:0.91;letter-spacing:-0.01em;margin:0.5rem 0 1.25rem;">SCIENCE-BACKED<br>GROUP FITNESS</h2>
+        <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9375rem;line-height:1.8;margin-bottom:1.5rem;">Every Les Mills class at 360 Fitness is choreographed to scientifically-selected music and designed by fitness experts to give you the best possible workout, every single time.</p>
+        <a href="contact.html" class="btn-p" style="font-size:0.85rem;padding:0.75rem 2rem;">Book a Free Trial Class</a>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+        <div style="background:#141414;border:1px solid #222;border-top:2px solid #00E5CC;padding:1.5rem;">
+          <div style="font-family:'Bebas Neue',cursive;color:#00E5CC;font-size:1.625rem;letter-spacing:0.04em;">BODYPUMP</div>
+          <div style="font-family:'Barlow',sans-serif;color:#666;font-size:0.8rem;line-height:1.6;margin-top:0.25rem;">Barbell-based strength. Burns calories, builds lean muscle.</div>
+        </div>
+        <div style="background:#141414;border:1px solid #222;border-top:2px solid #00E5CC;padding:1.5rem;">
+          <div style="font-family:'Bebas Neue',cursive;color:#00E5CC;font-size:1.625rem;letter-spacing:0.04em;">BODYCOMBAT</div>
+          <div style="font-family:'Barlow',sans-serif;color:#666;font-size:0.8rem;line-height:1.6;margin-top:0.25rem;">Martial arts cardio. High-energy, non-contact combat training.</div>
+        </div>
+        <div style="background:#141414;border:1px solid #222;border-top:2px solid #00E5CC;padding:1.5rem;">
+          <div style="font-family:'Bebas Neue',cursive;color:#00E5CC;font-size:1.625rem;letter-spacing:0.04em;">RPM</div>
+          <div style="font-family:'Barlow',sans-serif;color:#666;font-size:0.8rem;line-height:1.6;margin-top:0.25rem;">Indoor cycling journey. Burn massive calories and build endurance.</div>
+        </div>
+        <div style="background:#141414;border:1px solid #222;border-top:2px solid #00E5CC;padding:1.5rem;">
+          <div style="font-family:'Bebas Neue',cursive;color:#00E5CC;font-size:1.625rem;letter-spacing:0.04em;">BODYBALANCE</div>
+          <div style="font-family:'Barlow',sans-serif;color:#666;font-size:0.8rem;line-height:1.6;margin-top:0.25rem;">Yoga-inspired flexibility and strength. Restore and recover.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#000 0%,#071c18 50%,#000 100%);padding:5rem 2rem;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;">
+    <span class="ey">Ready to jump in?</span>
+    <h2 style="font-family:'Bebas Neue',cursive;font-size:clamp(2.75rem,7vw,5.5rem);color:#fff;line-height:0.91;letter-spacing:-0.01em;margin:0.5rem 0 1.25rem;">TRY YOUR FIRST<br><span style="color:#00E5CC;">CLASS FREE</span></h2>
+    <p style="font-family:'Barlow',sans-serif;color:#777;font-size:1rem;line-height:1.8;margin-bottom:2.25rem;">New to 360 Fitness? Your first class is on us. Come in, meet the coaches, and experience what we're all about.</p>
+    <a href="contact.html" class="btn-p">Claim Your Free Class</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0D0D0D;border-top:1px solid #1a1a1a;padding:4rem 2rem 2rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="footer-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem;">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <img src="brand_assets/360logo_transparent.png" alt="360 Fitness" style="width:34px;height:34px;mix-blend-mode:screen;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;font-size:0.82rem;color:#fff;">360 Fitness</span>
+        </div>
+        <p style="font-family:'Barlow',sans-serif;color:#505050;font-size:0.875rem;line-height:1.8;max-width:260px;">Boutique studio gym in Tumwater, WA. Personal training, group classes, and official Les Mills programming.</p>
+      </div>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:#fff;margin-bottom:1.25rem;">Navigate</div>
+        <div style="display:flex;flex-direction:column;gap:0.875rem;">
+          <a href="index.html" class="fl">Home</a>
+          <a href="team.html" class="fl">Meet the Team</a>
+          <a href="schedule.html" class="fl">Schedule</a>
+          <a href="contact.html" class="fl">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:#fff;margin-bottom:1.25rem;">Find Us</div>
+        <div style="display:flex;flex-direction:column;gap:0.875rem;">
+          <span style="font-family:'Barlow',sans-serif;color:#505050;font-size:0.875rem;">Tumwater, WA 98501</span>
+          <a href="tel:+13605551234" class="fl">(360) 555-1234</a>
+          <a href="mailto:info@360fitness.com" class="fl">info@360fitness.com</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #1a1a1a;padding-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <span style="font-family:'Barlow',sans-serif;color:#333;font-size:0.8rem;">© 2024 360 Fitness. All rights reserved.</span>
+      <span style="font-family:'Barlow Condensed',sans-serif;color:#333;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;">Tumwater, WA · Est. 2014</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+  function filterClasses(type, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const blocks = document.querySelectorAll('.class-block');
+    blocks.forEach(b => {
+      if (type === 'all' || b.dataset.type === type) {
+        b.style.display = '';
+        b.style.opacity = '1';
+      } else {
+        b.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

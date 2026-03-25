@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet the Team | 360 Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; color: #fff; font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+    body::after { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"); opacity:0.04; pointer-events:none; z-index:9999; }
+
+    .nav { position:fixed; top:0; left:0; right:0; z-index:200; background:rgba(0,0,0,0.9); backdrop-filter:blur(20px); border-bottom:1px solid rgba(255,255,255,0.06); }
+    .nav-inner { max-width:1280px; margin:0 auto; padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:68px; }
+    .nav-brand { display:flex; align-items:center; gap:0.75rem; text-decoration:none; }
+    .nav-brand img { height:40px; width:40px; mix-blend-mode: screen; }
+    .nav-brand span { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.85rem; letter-spacing:0.15em; text-transform:uppercase; color:#fff; }
+    .nav-links { display:flex; align-items:center; gap:2.25rem; }
+    .nav-link { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.8rem; letter-spacing:0.13em; text-transform:uppercase; color:#888; text-decoration:none; transition:color 0.2s ease; }
+    .nav-link:hover { color:#fff; }
+    .nav-link.active { color:#00E5CC; }
+    .nav-cta { font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.8rem; letter-spacing:0.13em; text-transform:uppercase; color:#000; background:#00E5CC; padding:0.575rem 1.5rem; text-decoration:none; clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%); transition:background 0.2s ease, transform 0.15s ease; display:inline-block; }
+    .nav-cta:hover { background:#00FFE0; transform:translateY(-1px); }
+    .hamburger { display:none; background:none; border:none; color:#fff; cursor:pointer; }
+    .mobile-menu { display:none; background:#000; border-top:1px solid rgba(255,255,255,0.08); padding:1.5rem 2rem 2rem; flex-direction:column; gap:1.25rem; }
+    .mobile-menu.open { display:flex; }
+    @media (max-width:820px) { .nav-links { display:none; } .hamburger { display:block; } }
+
+    .btn-p { display:inline-block; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:0.9rem; letter-spacing:0.11em; text-transform:uppercase; color:#000; background:#00E5CC; padding:0.9rem 2.75rem; text-decoration:none; clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%); transition:background 0.2s ease, transform 0.18s cubic-bezier(0.34,1.56,0.64,1); }
+    .btn-p:hover { background:#00FFE0; transform:translateY(-3px); }
+    .ey { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:#00E5CC; }
+    .fl { font-family:'Barlow Condensed',sans-serif; font-weight:500; font-size:0.875rem; letter-spacing:0.09em; text-transform:uppercase; color:#505050; text-decoration:none; transition:color 0.2s ease; }
+    .fl:hover { color:#00E5CC; }
+
+    /* TRAINER CARD */
+    .trainer-card { background:#0D0D0D; border:1px solid #222; overflow:hidden; transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease; }
+    .trainer-card:hover { transform:translateY(-8px); box-shadow:0 28px 56px rgba(0,229,204,0.09), 0 4px 20px rgba(0,0,0,0.8); }
+    .trainer-img { position:relative; aspect-ratio:3/4; overflow:hidden; }
+    .trainer-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease; }
+    .trainer-card:hover .trainer-img img { transform:scale(1.04); }
+    .trainer-img::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 45%, transparent 70%); }
+    .trainer-tag { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.65rem; letter-spacing:0.16em; text-transform:uppercase; color:#000; background:#00E5CC; padding:0.2rem 0.55rem; display:inline-block; }
+    .specialty-tag { font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:#00E5CC; border:1px solid rgba(0,229,204,0.25); padding:0.2rem 0.55rem; display:inline-block; }
+
+    /* FEATURED (head trainer) */
+    .featured-card { background:#0D0D0D; border:1px solid #242424; border-top:2px solid #00E5CC; }
+
+    @media (max-width: 820px) {
+      .featured-inner { grid-template-columns: 1fr !important; }
+      .featured-inner .feat-img img { min-height: 320px !important; }
+      .featured-inner .feat-content { padding: 2rem !important; }
+      .footer-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand"><img src="brand_assets/360logo_transparent.png" alt="360 Fitness"><span>360 Fitness</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="team.html" class="nav-link active">Meet the Team</a>
+      <a href="schedule.html" class="nav-link">Schedule</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </div>
+    <button class="hamburger" id="menuBtn" aria-label="Menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="team.html" class="nav-link active">Meet the Team</a>
+    <a href="schedule.html" class="nav-link">Schedule</a>
+    <a href="contact.html" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section style="padding:10rem 2rem 5rem;background:radial-gradient(ellipse 80% 40% at 50% 100%, rgba(0,229,204,0.1) 0%, transparent 65%), #000;position:relative;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <span class="ey">The Coaching Staff</span>
+    <h1 style="font-family:'Bebas Neue',cursive;font-size:clamp(4rem,11vw,9rem);color:#fff;line-height:0.88;letter-spacing:-0.01em;margin-top:0.5rem;">MEET THE<br><span style="color:#00E5CC;">TEAM</span></h1>
+    <p style="font-family:'Barlow',sans-serif;color:#777;font-size:1.0625rem;line-height:1.8;max-width:540px;margin-top:1.5rem;">Our coaches are certified professionals who train alongside you, not just beside you. Every trainer at 360 is chosen for their expertise, their passion, and their commitment to your success.</p>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#222 30%,#222 70%,transparent);"></div>
+</section>
+
+<!-- FEATURED - OWNER -->
+<section style="background:#0D0D0D;padding:5rem 2rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="featured-card featured-inner" style="display:grid;grid-template-columns:1fr 1.5fr;gap:0;overflow:hidden;">
+      <div class="feat-img" style="position:relative;">
+        <img src="brand_assets/Trainers/Amy Hansen.avif" alt="Amy Hansen, Owner" style="width:100%;height:100%;object-fit:cover;display:block;min-height:420px;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 70%,rgba(13,13,13,1) 100%), linear-gradient(to top,rgba(0,0,0,0.7) 0%,transparent 50%);"></div>
+        <div style="position:absolute;top:1.5rem;left:1.5rem;">
+          <span class="trainer-tag">Owner</span>
+        </div>
+      </div>
+      <div class="feat-content" style="padding:3.5rem;">
+        <span class="ey">Owner / Coach</span>
+        <h2 style="font-family:'Bebas Neue',cursive;font-size:clamp(2.5rem,5vw,4rem);color:#fff;line-height:0.92;letter-spacing:-0.01em;margin:0.5rem 0 1.25rem;">Amy Hansen</h2>
+        <p style="font-family:'Barlow',sans-serif;color:#777;font-size:1rem;line-height:1.8;margin-bottom:2rem;">Amy is a personal trainer with over 30 years of experience, an International Les Mills Presenter and Instructor, and a certified Menopause, Lifestyle, and Wellness Coach. She holds additional certifications in TRX, BOSU, Run Mechanics, Strength and Conditioning, and Functional Fitness. Amy founded 360 Fitness with a vision to support and elevate individuals in the fitness industry. That same energy drives every client she works with today.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem;">
+          <span class="specialty-tag">International Les Mills Presenter</span>
+          <span class="specialty-tag">Menopause &amp; Wellness Coach</span>
+          <span class="specialty-tag">TRX / BOSU</span>
+          <span class="specialty-tag">Run Mechanics</span>
+          <span class="specialty-tag">Strength &amp; Conditioning</span>
+        </div>
+        <a href="mailto:oly360fitness@gmail.com" class="btn-p">Contact Amy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM GRID -->
+<section style="background:#000;padding:5rem 2rem 6rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div style="margin-bottom:3rem;">
+      <span class="ey">The Full Roster</span>
+      <h2 style="font-family:'Bebas Neue',cursive;font-size:clamp(2rem,5vw,3.75rem);color:#fff;line-height:0.92;letter-spacing:-0.01em;margin-top:0.5rem;">YOUR COACHES</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;">
+
+      <!-- Alyssa Souza -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Alyssa Souza.avif" alt="Alyssa Souza">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">Trainer / Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Alyssa Souza</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Functional Fitness Specialist</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">Alyssa holds a bachelor's degree in Family and Human Development, giving her a strong background in behavior, motivation, and communication that she applies directly to her coaching. She's passionate about working with beginners and anyone building real confidence and long-term habits.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">Strength &amp; Cardio</span>
+            <span class="specialty-tag">Habit Building</span>
+            <span class="specialty-tag">Beginners Welcome</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Don Smart -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Don Smart.avif" alt="Don Smart">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">Trainer / Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Don Smart</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Functional Fitness Specialist</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">Don is an ISSA-certified trainer with over a decade of physical experience rooted in construction and a lifelong background as an active athlete. Born and raised in Olympia, he brings a practical, no-nonsense approach built around real-world movement and functional strength.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">Functional Fitness</span>
+            <span class="specialty-tag">ISSA Certified</span>
+            <span class="specialty-tag">Real-World Strength</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kristian Copstead -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Kristian Copstead.avif" alt="Kristian Copstead">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">Trainer / Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Kristian Copstead</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Functional Fitness Specialist</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">Kristian holds an ISSA CPT and has spent three years studying nutrition and kinesiology alongside hands-on resistance training experience. He specializes in fundamentals-first programming. No gimmicks, just proven basics, with the goal of making you a confident, independent lifter for life.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">ISSA CPT</span>
+            <span class="specialty-tag">Nutrition &amp; Kinesiology</span>
+            <span class="specialty-tag">Resistance Training</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- L'Ance Rouge -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/L'Ance Rouge.avif" alt="L'Ance Rouge">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">Coach / Trainer</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">L'Ance Rouge</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Personal Training</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">L'Ance brings a background in education, writing, and literature to the world of fitness, giving him a unique edge in communication and coaching methodology. His approach is approachable, encouraging, and tailored to wherever you are on your fitness journey.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">Personal Training</span>
+            <span class="specialty-tag">Confidence Building</span>
+            <span class="specialty-tag">Goal Setting</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liam Ruttledge -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Liam Ruttledge.avif" alt="Liam Ruttledge">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">Trainer / Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Liam Ruttledge</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Basketball S&amp;C Coach</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">A recent University of Puget Sound graduate and four-year competitive basketball player, Liam brings hands-on experience in high-level competition and athletic performance to his coaching. He's passionate about helping athletes and everyday clients unlock their full potential through strength and goal-driven programming.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">Basketball S&amp;C</span>
+            <span class="specialty-tag">Athletic Performance</span>
+            <span class="specialty-tag">Strength &amp; Conditioning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maylon McMurry -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Maylon Mcmurry.avif" alt="Maylon McMurry">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">S&amp;C Coach / Online Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Maylon McMurry</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Powerlifting &amp; Sport-Specific Strength</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">Maylon is a NASM-certified personal trainer specializing in powerlifting and strength-based training. He went from feeling limited and undertrained to becoming one of the strongest high school athletes in Washington State. He's driven by helping others find that same breakthrough.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">Powerlifting</span>
+            <span class="specialty-tag">Sport-Specific S&amp;C</span>
+            <span class="specialty-tag">NASM Certified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tom Russell-Tutty -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Tom Russel-Tutty.avif" alt="Tom Russell-Tutty">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">S&amp;C Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Tom Russell-Tutty</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Strength &amp; Conditioning</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">Tom brings nearly a lifetime of fitness experience, including over 30 years of military service where physical readiness was a constant priority. He's competed as a powerlifter and trained through a wide range of programs. His mission: help you reach your goals efficiently and safely, without repeating the mistakes he's already made for you.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">Strength &amp; Conditioning</span>
+            <span class="specialty-tag">Powerlifting</span>
+            <span class="specialty-tag">30+ Yrs Military Service</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wynter Celedonia -->
+      <div class="trainer-card">
+        <div class="trainer-img">
+          <img src="brand_assets/Trainers/Wynter Celedonia.avif" alt="Wynter Celedonia">
+          <div style="position:absolute;bottom:0;left:0;right:0;padding:1.5rem;z-index:1;">
+            <span class="trainer-tag" style="margin-bottom:0.4rem;display:inline-block;">S&amp;C Coach / Online Coach</span>
+            <h3 style="font-family:'Bebas Neue',cursive;font-size:1.875rem;color:#fff;letter-spacing:0.03em;line-height:1;">Wynter Celedonia</h3>
+            <div style="font-family:'Barlow Condensed',sans-serif;color:#00E5CC;font-size:0.72rem;letter-spacing:0.16em;text-transform:uppercase;margin-top:0.25rem;">Powerlifting &amp; Sport-Specific Strength</div>
+          </div>
+        </div>
+        <div style="padding:1.5rem;">
+          <p style="font-family:'Barlow',sans-serif;color:#777;font-size:0.9rem;line-height:1.75;margin-bottom:1.25rem;">Wynter is a NASM-certified personal trainer and competitive powerlifter holding two Washington State championships and two state records. He specializes in strength and conditioning for athletes, in-person and online, built on the belief that structured, evidence-based training transforms not just performance, but confidence.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+            <span class="specialty-tag">2× WA State Champion</span>
+            <span class="specialty-tag">Powerlifting</span>
+            <span class="specialty-tag">NASM Certified</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#000 0%,#071c18 50%,#000 100%);padding:5rem 2rem;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;">
+    <span class="ey">Ready to work with us?</span>
+    <h2 style="font-family:'Bebas Neue',cursive;font-size:clamp(2.75rem,7vw,5.5rem);color:#fff;line-height:0.91;letter-spacing:-0.01em;margin:0.5rem 0 1.25rem;">FIND YOUR<br><span style="color:#00E5CC;">PERFECT COACH</span></h2>
+    <p style="font-family:'Barlow',sans-serif;color:#777;font-size:1rem;line-height:1.8;margin-bottom:2.25rem;">Reach out and tell us about your goals. We'll match you with the right trainer and get you started.</p>
+    <a href="contact.html" class="btn-p">Get in Touch</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#0D0D0D;border-top:1px solid #1a1a1a;padding:4rem 2rem 2rem;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="footer-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem;">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <img src="brand_assets/360logo_transparent.png" alt="360 Fitness" style="width:34px;height:34px;mix-blend-mode:screen;">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;font-size:0.82rem;color:#fff;">360 Fitness</span>
+        </div>
+        <p style="font-family:'Barlow',sans-serif;color:#505050;font-size:0.875rem;line-height:1.8;max-width:260px;">Boutique studio gym in Tumwater, WA. Personal training, group classes, and official Les Mills programming.</p>
+      </div>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:#fff;margin-bottom:1.25rem;">Navigate</div>
+        <div style="display:flex;flex-direction:column;gap:0.875rem;">
+          <a href="index.html" class="fl">Home</a>
+          <a href="team.html" class="fl">Meet the Team</a>
+          <a href="schedule.html" class="fl">Schedule</a>
+          <a href="contact.html" class="fl">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:#fff;margin-bottom:1.25rem;">Find Us</div>
+        <div style="display:flex;flex-direction:column;gap:0.875rem;">
+          <span style="font-family:'Barlow',sans-serif;color:#505050;font-size:0.875rem;">Tumwater, WA 98501</span>
+          <a href="tel:+13605551234" class="fl">(360) 555-1234</a>
+          <a href="mailto:info@360fitness.com" class="fl">info@360fitness.com</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #1a1a1a;padding-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+      <span style="font-family:'Barlow',sans-serif;color:#333;font-size:0.8rem;">© 2024 360 Fitness. All rights reserved.</span>
+      <span style="font-family:'Barlow Condensed',sans-serif;color:#333;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;">Tumwater, WA · Est. 2014</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+</script>
+</body>
+</html>

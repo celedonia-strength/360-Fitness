@@ -1,0 +1,85 @@
+[
+  {
+    "name": "Amy Hansen",
+    "title": "Owner / Coach",
+    "bio": "Amy is a personal trainer with over 30 years of experience, an International Les Mills Presenter and Instructor, and a certified Menopause, Lifestyle, and Wellness Coach. She holds additional certifications in TRX, BOSU, Run Mechanics, Strength and Conditioning, and Functional Fitness. Amy founded 360 Fitness with a vision to support and elevate individuals in the fitness industry — and that same energy drives every client she works with today.",
+    "contact_email": "oly360fitness@gmail.com",
+    "contact_label": "Contact Amy",
+    "socials": [
+      { "platform": "Instagram", "url": "http://www.instagram.com/amyohk" },
+      { "platform": "Instagram", "url": "https://www.instagram.com/oly360fitness/" },
+      { "platform": "Facebook", "url": "https://www.facebook.com/360fitnessGO/" },
+      { "platform": "Facebook", "url": "https://www.facebook.com/amyohk/" }
+    ]
+  },
+  {
+    "name": "Maylon McMurry",
+    "title": "Strength and Conditioning Coach / Online Coach",
+    "bio": "Maylon is a NASM-certified personal trainer specializing in powerlifting and strength-based training. He works with athletes of all levels and backgrounds, with a focus on sport-specific strength and conditioning that produces real, measurable results. In his own athletic career, he went from feeling limited and undertrained to becoming one of the strongest high school athletes in Washington State — and he's driven by helping others find that same breakthrough.",
+    "contact_email": "oly360fitness@gmail.com",
+    "contact_label": "Contact Maylon",
+    "socials": [
+      { "platform": "Instagram", "url": "http://www.instagram.com/mcmurry_makes_gains" }
+    ]
+  },
+  {
+    "name": "Wynter Celedonia",
+    "title": "Strength and Conditioning Coach / Online Coach",
+    "bio": "Wynter is a NASM-certified personal trainer and competitive powerlifter, holding two Washington State championships and two state records. He specializes in strength and conditioning for athletes, with a focus on powerlifting, heavy lifting, and sport-specific programming delivered in-person and online. Wynter's coaching is built on the belief that structured, evidence-based training transforms not just performance, but confidence.",
+    "contact_email": "oly360fitness@gmail.com",
+    "contact_label": "Contact Wynter",
+    "socials": [
+      { "platform": "Instagram", "url": "http://www.instagram.com/celedonia_strength" }
+    ]
+  },
+  {
+    "name": "L'Ance Rouge",
+    "title": "Coach / Trainer",
+    "bio": "L'Ance brings a background in education, writing, and literature to the world of fitness, giving him a unique edge in communication and coaching methodology. He is a passionate and emerging trainer focused on helping clients improve their physical health, build self-confidence, and work toward personal goals. His approach is approachable, encouraging, and tailored to wherever you are on your fitness journey.",
+    "contact_email": "lance.rouge100@gmail.com",
+    "contact_label": "Contact L'Ance",
+    "socials": [
+      { "platform": "Facebook", "url": "https://www.facebook.com/l.ance.rouge.2025" }
+    ]
+  },
+  {
+    "name": "Tom Russell-Tutty",
+    "title": "Strength and Conditioning Coach",
+    "bio": "Tom brings nearly a lifetime of fitness experience as both an athlete and trainer, including over 30 years of military service where physical readiness was a constant priority. He has competed as a powerlifter and has trained through a wide range of programs — learning firsthand what works and what leads to injury. Tom's mission is to help you reach your goals efficiently and safely, without repeating the mistakes he's already made for you.",
+    "contact_email": "trusselltutty@aol.com",
+    "contact_label": "Book with Tom",
+    "socials": []
+  },
+  {
+    "name": "Liam Ruttledge",
+    "title": "Trainer / Basketball Strength and Conditioning Coach",
+    "bio": "Liam is a recent graduate of the University of Puget Sound, where he played competitive basketball for four years while developing a deep foundation in athletic performance and training. Originally from Portland, Oregon, he brings hands-on experience in high-level competition, discipline, and team dynamics to his coaching. Liam is passionate about helping athletes and everyday clients unlock their full potential through strength, conditioning, and goal-driven programming.",
+    "contact_email": "liamruttledge9@gmail.com",
+    "contact_label": "Book with Liam",
+    "socials": []
+  },
+  {
+    "name": "Don Smart",
+    "title": "Trainer / Coach / Functional Fitness Specialist",
+    "bio": "Don is an ISSA-certified trainer with over a decade of physical experience rooted in construction and a lifelong background as an active athlete. Born and raised in Olympia, he brings a practical, no-nonsense approach to fitness that's built around real-world movement and functional strength. Don is here to meet you where you are and help you build the kind of fitness that carries over into everyday life.",
+    "contact_email": "donovanws@gmail.com",
+    "contact_label": "Book with Don",
+    "socials": []
+  },
+  {
+    "name": "Kristian Copstead",
+    "title": "Trainer / Coach / Functional Fitness Specialist",
+    "bio": "Kristian holds a CPT certification through ISSA and has spent three years immersed in the health and fitness industry, studying nutrition and kinesiology alongside hands-on experience with resistance training. He specializes in efficient, fundamentals-first programming — no gimmicks, just the proven basics that actually produce results. Kristian's ultimate goal as a trainer is to equip you with the knowledge and skills to train confidently and independently for the rest of your life.",
+    "contact_email": "kristiancopstead@gmail.com",
+    "contact_label": "Book with Kristian",
+    "socials": []
+  },
+  {
+    "name": "Alyssa Souza",
+    "title": "Trainer / Coach / Functional Fitness Specialist",
+    "bio": "Alyssa holds a bachelor's degree in Family and Human Development, giving her a strong background in behavior, motivation, and communication that she applies directly to her coaching. She trains herself using self-directed strength and cardiovascular programming with an emphasis on proper form, consistency, and sustainable progression. Alyssa is passionate about working with beginners and anyone looking to build real confidence, long-term habits, and a healthier relationship with fitness.",
+    "contact_label": "Scheduling soon",
+    "contact_email": null,
+    "socials": []
+  }
+]
